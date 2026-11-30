@@ -265,25 +265,25 @@ La función search() de app.py armaba la consulta pegando el texto del usuario d
 | 5      | zzz' UNION SELECT id, delivery_address, user_id, total FROM orders--       | 4 pedidos con dirección y monto                 |
 | 6      | zzz' UNION SELECT 1, name, 2, type FROM sqlite_master WHERE type='table'-- | Las 5 tablas de la base                         |
 
-<img src="./media/image9.png" style="width:5.11811in;height:3.25698in" />
+<p align="center"><img src="docs/img/image9.png" width="562"></p>
 
 *Figura 9. Payload zzz' OR 1=1--: se listan los 8 vehículos aunque el término no existe.*
 
-<img src="./media/image10.png" style="width:5.11811in;height:3.25698in" />
+<p align="center"><img src="docs/img/image10.png" width="562"></p>
 
 *Figura 10. Payload UNION sobre la tabla users: usuarios, roles y hashes de contraseña en la tabla de resultados.*
 
-<img src="./media/image11.png" style="width:5.11811in;height:3.25698in" />
+<p align="center"><img src="docs/img/image11.png" width="562"></p>
 
 *Figura 11. Payload UNION sobre la tabla orders: direcciones de entrega y montos de todos los clientes.*
 
 En OWASP ZAP 2.17.1 hice un escaneo activo solo con las reglas de SQL Injection, dirigido a /search. Con la intensidad por defecto ZAP no levantó alerta, porque la aplicación oculta el error de SQL detrás de un mensaje genérico. Con la intensidad Insane y el umbral Low, la detectó por comparación booleana: al cambiar el parámetro, los resultados cambian según la condición inyectada.
 
-<img src="./media/image12.png" style="width:4.72441in;height:4.29492in" />
+<p align="center"><img src="docs/img/image12.png" width="519"></p>
 
 *Figura 12. Reporte de ZAP sobre la versión vulnerable: 1 alerta de riesgo alto (SQL Injection).*
 
-<img src="./media/image13.png" style="width:5.11811in;height:5.11811in" />
+<p align="center"><img src="docs/img/image13.png" width="562"></p>
 
 *Figura 13. Detalle de la alerta de ZAP: parámetro q, ataque SUV%, CWE-89, regla 40018.*
 
@@ -329,11 +329,11 @@ El cambio solo toca la función search(), por eso no chocó con las correcciones
 | ZAP, regla SQL Injection (40018) | 1 alerta High en 94 peticiones | 0 alertas en 110 peticiones     |
 | test_sqli.py (4 pruebas)         | 6 comprobaciones fallan        | 4/4 OK                          |
 
-<img src="./media/image14.png" style="width:5.11811in;height:3.25698in" />
+<p align="center"><img src="docs/img/image14.png" width="562"></p>
 
 *Figura 14. El mismo payload UNION de la Figura 10 después de la corrección: sin resultados ni fuga de datos.*
 
-<img src="./media/image15.png" style="width:4.72441in;height:4.29492in" />
+<p align="center"><img src="docs/img/image15.png" width="519"></p>
 
 *Figura 15. Reporte de ZAP tras la corrección, con la misma configuración: 0 alertas de riesgo alto.*
 
